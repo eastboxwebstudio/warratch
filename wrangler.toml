@@ -1,0 +1,55 @@
+# Cloudflare Pages + D1 + R2 configuration for WARRATHMC Official Merchandise Store
+name = "warrathmc-merch-store"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "dist"
+
+# Default / Local Development Bindings
+[[d1_databases]]
+binding = "DB"
+database_name = "warrathmc-dev-db"
+database_id = "REPLACE_WITH_DEV_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "PRODUCT_IMAGES"
+bucket_name = "warrathmc-dev-images"
+
+[vars]
+CHIP_API_BASE_URL = "https://gate.chip-in.asia/api/v1/"
+CHIP_TEST_MODE = "true"
+PUBLIC_R2_BASE_URL = ""
+
+# Preview Environment
+[env.preview]
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "warrathmc-preview-db"
+database_id = "REPLACE_WITH_PREVIEW_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[env.preview.r2_buckets]]
+binding = "PRODUCT_IMAGES"
+bucket_name = "warrathmc-preview-images"
+
+[env.preview.vars]
+CHIP_API_BASE_URL = "https://gate.chip-in.asia/api/v1/"
+CHIP_TEST_MODE = "true"
+PUBLIC_R2_BASE_URL = ""
+
+# Production Environment
+[env.production]
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "warrathmc-prod-db"
+database_id = "REPLACE_WITH_PROD_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[env.production.r2_buckets]]
+binding = "PRODUCT_IMAGES"
+bucket_name = "warrathmc-prod-images"
+
+[env.production.vars]
+CHIP_API_BASE_URL = "https://gate.chip-in.asia/api/v1/"
+CHIP_TEST_MODE = "false"
+PUBLIC_R2_BASE_URL = "https://images.yourdomain.my"

@@ -1,0 +1,6 @@
+{
+  "name": "WARRATHMC Official Merchandise Store",
+  "description": "Official online merchandise store for WARRATH Motorcycle Club Malaysia. Shop club apparel, headwear, outerwear, patches, and limited edition gear.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1670 @@
+# MASTER DEVELOPMENT PROMPT
+# WARRATHMC OFFICIAL MERCHANDISE STORE
+
+## 1. PROJECT OVERVIEW
+
+Build a complete, production-ready e-commerce platform for:
+
+WARRATH MOTORCYCLE CLUB (WARRATHMC)
+Malaysia
+
+The platform will serve as the official online merchandise store for WARRATHMC.
+
+The store will sell branded merchandise and lifestyle products associated with the motorcycle club, including:
+
+- Official club caps
+- T-shirts
+- Polo shirts
+- Hoodies
+- Jackets
+- Riding apparel
+- Club patches
+- Stickers
+- Accessories
+- Collectibles
+- Limited edition merchandise
+- Other merchandise approved by the administrator
+
+This is a real e-commerce application, not a static website or UI prototype.
+
+The application must have:
+
+1. Public-facing e-commerce storefront.
+2. Product catalogue and product detail pages.
+3. Shopping cart.
+4. Complete checkout process.
+5. CHIP payment gateway integration (Sandbox initially).
+6. Customer order tracking.
+7. Secure administration dashboard.
+8. Product and inventory management.
+9. Order and payment management.
+10. Cloudflare D1 database integration.
+11. Cloudflare R2 image storage.
+12. Production-ready deployment configuration.
+
+The final implementation must be functional, secure, responsive and maintainable.
+
+Do not create fake functionality, non-working buttons or decorative dashboard components.
+
+---
+
+## 2. BRAND IDENTITY AND DESIGN DIRECTION
+
+Brand name:
+WARRATHMC
+
+Full name:
+WARRATH MOTORCYCLE CLUB
+
+Brand positioning:
+Premium Motorcycle Brotherhood Merchandise.
+
+### Visual identity
+
+Use the supplied WARRATHMC official logo as the primary branding reference.
+
+The logo contains:
+
+- Gorilla head emblem.
+- WARRATH branding.
+- Malaysia identity.
+- MC insignia.
+- Diamond emblem with number 14.
+
+Primary colour palette:
+
+- Deep black
+- Charcoal
+- Dark grey
+- Red
+- White
+- Metallic grey
+
+Use the official logo without modifying its original proportions or design.
+
+Do not invent alternative club logos.
+
+### Design philosophy
+
+Create a premium motorcycle lifestyle merchandise store.
+
+The design should feel like a combination of:
+
+- Premium motorcycle apparel brands.
+- Exclusive motorcycle club merchandise.
+- Modern streetwear brands.
+- High-end editorial fashion commerce.
+
+Avoid generic e-commerce templates.
+
+STRICTLY AVOID AI SLOP DESIGN.
+
+Do not use:
+
+- Generic purple or blue AI gradients.
+- Excessive glassmorphism.
+- Random floating cards.
+- Unnecessary rounded containers.
+- Excessive pill-shaped buttons.
+- Generic dashboard templates.
+- Repetitive card grids.
+- Oversized typography without purpose.
+- Excessive animations.
+- Random decorative icons.
+- Fake testimonials.
+- Fake customer reviews.
+- Fake sales counters.
+- Artificial urgency notifications.
+- Fake stock availability.
+
+### Desired visual characteristics
+
+- Strong typography.
+- Editorial-style layouts.
+- High-quality merchandise photography.
+- Dark visual sections balanced with clean white sections.
+- Strong black-and-red brand accents.
+- Premium product presentation.
+- Spacious and intentional layouts.
+- Consistent spacing and alignment.
+- Excellent mobile experience.
+
+Use subtle motion only when it improves usability.
+
+Animations must never interfere with navigation or shopping.
+
+---
+
+## 3. TECHNOLOGY STACK
+
+Use the following architecture.
+
+### Frontend
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- TanStack Query
+- Lucide Icons
+
+### Backend
+
+Cloudflare Pages Functions.
+
+All sensitive business logic must execute server-side.
+
+Implement API endpoints using TypeScript.
+
+### Database
+
+Cloudflare D1 (SQLite).
+
+D1 must be the primary application database.
+
+Use database migrations.
+
+### Object storage
+
+Cloudflare R2.
+
+Use R2 for:
+
+- Product images.
+- Product gallery images.
+- Category images.
+- Homepage banners.
+- Brand assets.
+- Other uploaded merchandise images.
+
+Do not store image binary data in D1.
+
+Store image object keys and metadata in D1.
+
+### Payment gateway
+
+CHIP Collect API.
+
+Initial environment:
+SANDBOX / TEST MODE.
+
+Use hosted checkout.
+
+### Deployment
+
+- GitHub repository.
+- Cloudflare Pages.
+- Cloudflare Pages Functions.
+- Cloudflare D1.
+- Cloudflare R2.
+
+Use Wrangler configuration.
+
+Do not introduce Firebase, Supabase, MySQL or external backend services.
+
+---
+
+## 4. WEBSITE STRUCTURE
+
+Build the following public pages.
+
+### A. Homepage
+
+Create a visually striking homepage.
+
+Sections:
+
+1. Announcement bar.
+2. Premium navigation.
+3. Hero section.
+4. Featured merchandise.
+5. New arrivals.
+6. Best sellers.
+7. Limited edition collection.
+8. Brand identity section.
+9. Featured categories.
+10. Editorial merchandise showcase.
+11. Instagram/social media section.
+12. Newsletter subscription.
+13. Footer.
+
+Hero section:
+
+Use strong merchandise photography.
+
+Suggested headline:
+
+"BUILT ON BROTHERHOOD.
+DEFINED BY THE RIDE."
+
+Supporting text:
+
+"Discover official WARRATHMC merchandise. Wear the identity. Represent the brotherhood."
+
+Primary CTA:
+SHOP COLLECTION
+
+Secondary CTA:
+EXPLORE MERCHANDISE
+
+The hero must be visually distinctive and not resemble a generic AI-generated landing page.
+
+All homepage sections must be manageable from the admin dashboard.
+
+### B. Shop
+
+Route:
+/shop
+
+Features:
+
+- Display all available products.
+- Product search.
+- Category filtering.
+- Price filtering.
+- Availability filtering.
+- Sorting.
+- Pagination.
+- Responsive product grid.
+- Quick product preview.
+
+Sorting:
+
+- Featured
+- Latest
+- Price low to high
+- Price high to low
+- Best selling
+
+Only active products should appear publicly.
+
+### C. Product Categories
+
+Route:
+/category/:slug
+
+Initial categories:
+
+- Headwear
+- Apparel
+- Outerwear
+- Accessories
+- Patches & Collectibles
+- Limited Edition
+
+Administrators must be able to create, edit, reorder and delete categories.
+
+Do not hardcode categories permanently.
+
+### D. Product Detail
+
+Route:
+/product/:slug
+
+Display:
+
+- Product name.
+- Product images.
+- Image gallery.
+- Product description.
+- Price.
+- Available colours.
+- Available sizes.
+- SKU.
+- Stock availability.
+- Quantity selector.
+- Add to cart.
+- Buy now.
+- Related products.
+
+Support product variants.
+
+For example:
+
+Product: WARRATHMC Official T-Shirt
+
+Variants:
+- Black / S
+- Black / M
+- Black / L
+- Black / XL
+- White / M
+- White / L
+
+Each variant must have independent:
+
+- SKU.
+- Price override if applicable.
+- Stock quantity.
+- Availability status.
+
+Prevent customers from purchasing unavailable variants.
+
+### E. Shopping Cart
+
+Route:
+/cart
+
+Features:
+
+- Product thumbnail.
+- Product name.
+- Selected variant.
+- Quantity.
+- Unit price.
+- Subtotal.
+- Remove product.
+- Update quantity.
+- Cart total.
+
+Persist the cart using browser storage for guest customers.
+
+Revalidate all product prices and stock on the server during checkout.
+
+Never trust prices submitted by the browser.
+
+### F. Checkout
+
+Route:
+/checkout
+
+Allow guest checkout.
+
+Collect:
+
+Customer information:
+- Full name.
+- Email.
+- Phone number.
+
+Shipping information:
+- Address.
+- Address line 2.
+- City.
+- State.
+- Postcode.
+- Country.
+
+Support Malaysian shipping addresses.
+
+Display:
+
+- Ordered products.
+- Quantities.
+- Shipping fees.
+- Subtotal.
+- Total amount.
+- Payment method.
+
+Currency:
+MYR.
+
+Provide clear validation and error messages.
+
+Shipping rates must be configurable by administrators.
+
+Do not invent shipping company partnerships or shipping rates.
+
+### G. Order Confirmation
+
+Route:
+/order/success
+
+Display:
+
+- Order number.
+- Order summary.
+- Payment status.
+- Customer details.
+- Shipping information.
+
+Only display a successful payment state after server-side payment verification.
+
+### H. Order Tracking
+
+Route:
+/track-order
+
+Allow customers to check their orders using:
+
+- Order number.
+- Email address.
+
+Display the order's current fulfilment status.
+
+Do not expose internal administrative information.
+
+### I. About WARRATHMC
+
+Route:
+/about
+
+Create an editable brand information page.
+
+Do not invent club history, founding dates, official membership information or leadership details.
+
+All content must be editable from the admin dashboard.
+
+### J. Contact
+
+Route:
+/contact
+
+Display configurable contact information.
+
+Include:
+
+- Contact form.
+- Social media links.
+- Instagram link.
+- General enquiries.
+
+Use administrator-configured information.
+
+Do not invent phone numbers, email addresses or physical addresses.
+
+---
+
+## 5. ADMIN DASHBOARD
+
+Route:
+/admin
+
+Create a completely separate, secure administrative interface.
+
+The dashboard must be fully functional.
+
+Use a professional interface with clear navigation and efficient workflows.
+
+### Dashboard overview
+
+Display:
+
+- Total revenue.
+- Total orders.
+- Pending payments.
+- Paid orders.
+- Processing orders.
+- Shipped orders.
+- Completed orders.
+- Low-stock products.
+- Recent orders.
+- Sales overview.
+
+Allow date filtering.
+
+Revenue must be calculated from verified successful payments only.
+
+Do not count pending or failed payments as revenue.
+
+### Order management
+
+Route:
+/admin/orders
+
+Features:
+
+- View all orders.
+- Search orders.
+- Filter by status.
+- Filter by payment status.
+- Filter by date.
+- View order details.
+- Update order status.
+- Add internal notes.
+- Add tracking number.
+- Record courier details.
+- Print order details.
+- Export orders to CSV.
+
+Order statuses:
+
+- Pending Payment
+- Paid
+- Processing
+- Packed
+- Shipped
+- Completed
+- Cancelled
+- Refunded
+
+Payment statuses:
+
+- Pending
+- Paid
+- Failed
+- Refunded
+
+Maintain a complete order status history.
+
+Record:
+
+- Previous status.
+- New status.
+- Updated by.
+- Timestamp.
+- Optional notes.
+
+Prevent invalid status transitions.
+
+Do not automatically mark an order as paid when an administrator changes its fulfilment status.
+
+### Product management
+
+Route:
+/admin/products
+
+Features:
+
+- Create product.
+- Edit product.
+- Delete product.
+- Duplicate product.
+- Publish/unpublish product.
+- Manage product descriptions.
+- Manage product prices.
+- Manage SKU.
+- Manage categories.
+- Manage variants.
+- Manage stock.
+- Upload product images.
+- Reorder product gallery.
+- Set featured products.
+- Set best sellers.
+- Set sale prices.
+
+Use R2 for image uploads.
+
+Implement image preview before saving.
+
+### Inventory management
+
+Route:
+/admin/inventory
+
+Features:
+
+- View stock levels.
+- Manage stock quantities.
+- Low-stock alerts.
+- Stock adjustment.
+- Inventory movement history.
+- Stock adjustment reasons.
+
+Track inventory at variant level.
+
+Prevent overselling.
+
+Use atomic database transactions for stock deduction and reservation.
+
+### Category management
+
+Route:
+/admin/categories
+
+Allow administrators to:
+
+- Create categories.
+- Edit categories.
+- Upload category images.
+- Change category order.
+- Manage category slugs.
+- Activate/deactivate categories.
+
+### Customer management
+
+Route:
+/admin/customers
+
+Features:
+
+- View customers.
+- Search customers.
+- Customer order history.
+- Contact information.
+- Total orders.
+- Total spending.
+
+Do not expose customer information publicly.
+
+### Discount management
+
+Route:
+/admin/discounts
+
+Allow administrators to create:
+
+- Percentage discounts.
+- Fixed amount discounts.
+- Free shipping discounts.
+- Limited-time promotions.
+
+Support:
+
+- Coupon codes.
+- Expiry dates.
+- Minimum purchase.
+- Maximum discount.
+- Usage limits.
+- Active/inactive status.
+
+Validate discounts server-side.
+
+### Content management
+
+Route:
+/admin/content
+
+Manage:
+
+- Homepage hero.
+- Homepage banners.
+- Promotional sections.
+- About page.
+- Contact information.
+- Social links.
+- Footer content.
+- Announcement bar.
+
+### Shipping settings
+
+Route:
+/admin/settings/shipping
+
+Allow administrators to configure:
+
+- Shipping zones.
+- Flat shipping rates.
+- Free shipping thresholds.
+- Delivery notes.
+
+Do not hardcode shipping prices.
+
+### Payment settings
+
+Route:
+/admin/settings/payments
+
+Manage:
+
+- CHIP payment integration status.
+- Sandbox/production environment indicator.
+- Payment instructions.
+- Payment transaction records.
+
+Never display API secrets in the dashboard.
+
+Do not allow unprivileged administrators to change production payment credentials.
+
+### General settings
+
+Route:
+/admin/settings
+
+Manage:
+
+- Store name.
+- Store email.
+- Contact information.
+- Logo.
+- Currency.
+- Tax settings if applicable.
+- Store maintenance mode.
+- SEO defaults.
+
+### Admin users
+
+Support secure administrator authentication.
+
+Minimum roles:
+
+1. Super Admin.
+2. Order Manager.
+3. Product Manager.
+
+Use role-based permissions.
+
+The Super Admin can manage all modules.
+
+Order Managers can manage orders and fulfilment.
+
+Product Managers can manage products, categories and inventory.
+
+---
+
+## 6. DATABASE DESIGN — CLOUDFLARE D1
+
+Create a proper relational database schema.
+
+Use migrations and foreign keys.
+
+Required tables:
+
+### administrators
+
+- id
+- name
+- email
+- password_hash
+- role
+- is_active
+- last_login_at
+- created_at
+- updated_at
+
+### admin_sessions
+
+- id
+- administrator_id
+- token_hash
+- expires_at
+- created_at
+
+### customers
+
+- id
+- full_name
+- email
+- phone
+- created_at
+- updated_at
+
+### addresses
+
+- id
+- customer_id
+- address_line_1
+- address_line_2
+- city
+- state
+- postcode
+- country
+- created_at
+
+### categories
+
+- id
+- name
+- slug
+- description
+- image_key
+- sort_order
+- is_active
+- created_at
+- updated_at
+
+### products
+
+- id
+- category_id
+- name
+- slug
+- sku
+- short_description
+- description
+- base_price
+- sale_price
+- status
+- is_featured
+- is_best_seller
+- created_at
+- updated_at
+
+### product_images
+
+- id
+- product_id
+- r2_object_key
+- alt_text
+- sort_order
+- created_at
+
+### product_variants
+
+- id
+- product_id
+- sku
+- size
+- colour
+- price_override
+- stock_quantity
+- reserved_quantity
+- is_active
+- created_at
+- updated_at
+
+### inventory_movements
+
+- id
+- variant_id
+- movement_type
+- quantity
+- reference_type
+- reference_id
+- reason
+- administrator_id
+- created_at
+
+### carts
+
+- id
+- session_token
+- customer_id
+- created_at
+- updated_at
+
+### cart_items
+
+- id
+- cart_id
+- product_id
+- variant_id
+- quantity
+- created_at
+
+### orders
+
+- id
+- order_number
+- customer_id
+- customer_name
+- customer_email
+- customer_phone
+- shipping_address_json
+- subtotal
+- shipping_fee
+- discount_amount
+- total_amount
+- currency
+- order_status
+- payment_status
+- customer_note
+- created_at
+- updated_at
+
+### order_items
+
+- id
+- order_id
+- product_id
+- variant_id
+- product_name_snapshot
+- sku_snapshot
+- variant_snapshot
+- unit_price
+- quantity
+- line_total
+
+Preserve product snapshots even if products are subsequently edited or deleted.
+
+### payments
+
+- id
+- order_id
+- provider
+- provider_purchase_id
+- payment_reference
+- amount
+- currency
+- payment_status
+- checkout_url
+- paid_at
+- created_at
+- updated_at
+
+### payment_events
+
+- id
+- provider
+- provider_event_id
+- provider_purchase_id
+- event_type
+- payload_hash
+- processing_status
+- processed_at
+- created_at
+
+Never store card numbers, CVCs or sensitive card information.
+
+### order_status_history
+
+- id
+- order_id
+- previous_status
+- new_status
+- administrator_id
+- notes
+- created_at
+
+### discount_codes
+
+- id
+- code
+- discount_type
+- discount_value
+- minimum_order_amount
+- maximum_discount
+- usage_limit
+- usage_count
+- starts_at
+- expires_at
+- is_active
+
+### shipping_zones
+
+- id
+- name
+- countries
+- states
+- shipping_fee
+- free_shipping_threshold
+- is_active
+
+### store_settings
+
+- id
+- setting_key
+- setting_value
+- updated_at
+
+### contact_messages
+
+- id
+- name
+- email
+- subject
+- message
+- status
+- created_at
+
+### newsletter_subscribers
+
+- id
+- email
+- is_active
+- created_at
+
+Add:
+
+- Proper indexes.
+- Unique constraints.
+- Foreign key constraints.
+- Appropriate NOT NULL constraints.
+- Created and updated timestamps.
+
+Use parameterized SQL statements.
+
+Use transactions for financial and inventory operations.
+
+Do not store monetary amounts using floating-point calculations.
+
+Store monetary values as integer sen.
+
+For example:
+
+RM 120.50 = 12050.
+
+---
+
+## 7. CHIP COLLECT PAYMENT GATEWAY
+
+Implement CHIP Collect API using hosted checkout.
+
+Official API documentation:
+
+https://developer.chip-in.asia/api.html
+
+Documentation:
+
+https://docs.chip-in.asia/chip-collect/overview/introduction
+
+Use:
+
+POST /api/v1/purchases/
+
+API base URL:
+
+https://gate.chip-in.asia/api/v1/
+
+### Environment configuration
+
+Create environment variables:
+
+CHIP_API_BASE_URL
+CHIP_API_KEY
+CHIP_BRAND_ID
+CHIP_TEST_MODE
+CHIP_WEBHOOK_SECRET
+
+Use test credentials supplied by the merchant.
+
+Never hardcode API credentials.
+
+Never expose CHIP credentials to the frontend.
+
+Do not commit secrets to GitHub.
+
+### Payment creation workflow
+
+1. Validate checkout data.
+2. Fetch product information from D1.
+3. Validate prices and variants.
+4. Validate stock availability.
+5. Calculate the order total server-side.
+6. Create the order with pending payment status.
+7. Create a CHIP purchase using the verified order details.
+8. Save the CHIP purchase ID.
+9. Save the payment record.
+10. Return the checkout URL to the frontend.
+11. Redirect the customer to CHIP hosted checkout.
+
+Use MYR currency.
+
+The CHIP purchase amount must match the order total exactly.
+
+Use the smallest currency unit for amounts according to CHIP API specifications.
+
+### Payment callbacks and webhooks
+
+Implement:
+
+POST /api/webhooks/chip
+
+Requirements:
+
+- Verify CHIP webhook signature using the official documentation.
+- Validate purchase ID.
+- Validate transaction amount.
+- Validate currency.
+- Validate transaction status.
+- Match the purchase to an existing order.
+- Process events idempotently.
+- Reject invalid signatures.
+- Prevent duplicate order updates.
+- Record webhook events.
+- Return appropriate HTTP status codes.
+
+Never mark an order as paid based solely on browser redirects.
+
+Use CHIP purchase status verification as an additional safeguard.
+
+### Payment status
+
+Support:
+
+- Pending.
+- Paid.
+- Failed.
+- Refunded.
+
+Payment status must be synchronized with order records.
+
+### Sandbox testing
+
+Use CHIP test credentials and test mode.
+
+Test scenarios:
+
+1. Successful payment.
+2. Failed payment.
+3. Customer abandons checkout.
+4. Customer refreshes payment return page.
+5. Duplicate webhook delivery.
+6. Invalid webhook signature.
+7. Incorrect transaction amount.
+8. Payment callback received after a delayed response.
+
+The application must not accidentally use production credentials during sandbox testing.
+
+Provide a clear environment indicator in the admin dashboard.
+
+---
+
+## 8. CLOUDFLARE R2 IMAGE STORAGE
+
+Create an image upload service.
+
+R2 binding:
+
+PRODUCT_IMAGES
+
+Features:
+
+- Upload product images.
+- Upload multiple images.
+- Validate file type.
+- Validate file size.
+- Generate unique object keys.
+- Delete obsolete images.
+- Replace product images.
+- Store object keys in D1.
+
+Support:
+
+- JPEG.
+- PNG.
+- WebP.
+
+Use optimized image dimensions and compression.
+
+Create thumbnails where appropriate.
+
+Do not expose R2 secret credentials.
+
+Use secure server-side upload operations.
+
+Public merchandise images can be delivered through a configured public R2 custom domain or a controlled image delivery endpoint.
+
+Never expose private customer documents through public image URLs.
+
+---
+
+## 9. API ARCHITECTURE
+
+Create organized API endpoints.
+
+### Public APIs
+
+GET /api/products
+GET /api/products/:slug
+GET /api/categories
+GET /api/featured-products
+GET /api/settings/public
+POST /api/cart/validate
+POST /api/checkout
+GET /api/orders/track
+
+### Payment APIs
+
+POST /api/payments/chip/create
+GET /api/payments/chip/status/:orderNumber
+POST /api/webhooks/chip
+
+### Admin APIs
+
+POST /api/admin/auth/login
+POST /api/admin/auth/logout
+GET /api/admin/auth/me
+
+GET /api/admin/dashboard
+
+GET /api/admin/orders
+GET /api/admin/orders/:id
+PATCH /api/admin/orders/:id/status
+
+GET /api/admin/products
+POST /api/admin/products
+PATCH /api/admin/products/:id
+DELETE /api/admin/products/:id
+
+GET /api/admin/categories
+POST /api/admin/categories
+PATCH /api/admin/categories/:id
+DELETE /api/admin/categories/:id
+
+GET /api/admin/inventory
+POST /api/admin/inventory/adjust
+
+GET /api/admin/customers
+GET /api/admin/customers/:id
+
+GET /api/admin/discounts
+POST /api/admin/discounts
+
+GET /api/admin/settings
+PATCH /api/admin/settings
+
+Implement validation and authorization for every endpoint.
+
+Never rely on frontend route protection alone.
+
+---
+
+## 10. SECURITY REQUIREMENTS
+
+Implement production-grade security.
+
+Required:
+
+- Secure administrator authentication.
+- Password hashing using an appropriate cryptographic password hashing implementation.
+- Secure session management.
+- HTTP-only cookies.
+- Secure cookie flag in production.
+- SameSite cookie policy.
+- CSRF protection for authenticated mutations.
+- Role-based authorization.
+- Server-side input validation.
+- SQL injection protection.
+- Rate limiting for authentication.
+- Rate limiting for sensitive public endpoints.
+- Webhook signature verification.
+- Payment amount verification.
+- Inventory transaction safety.
+- Secure file upload validation.
+- Protection against malicious file uploads.
+- Safe error handling.
+- Security headers.
+- Audit logging for administrative operations.
+
+Never:
+
+- Store plaintext passwords.
+- Store payment card details.
+- Expose environment secrets.
+- Trust browser-submitted prices.
+- Trust browser-submitted payment status.
+- Allow customers to access admin endpoints.
+- Allow unauthenticated access to private order information.
+
+Use generic login errors to avoid account enumeration.
+
+---
+
+## 11. SEO AND PERFORMANCE
+
+Implement technical SEO.
+
+Requirements:
+
+- Unique page titles.
+- Meta descriptions.
+- Canonical URLs.
+- Open Graph metadata.
+- Twitter/X metadata.
+- XML sitemap.
+- Robots.txt.
+- Product structured data.
+- Breadcrumb structured data.
+- Organization structured data using verified information only.
+- Clean URL structure.
+- Descriptive image alt text.
+
+Optimize:
+
+- Image delivery.
+- Lazy loading.
+- Code splitting.
+- Font loading.
+- JavaScript bundle size.
+- Core Web Vitals.
+- Mobile performance.
+
+Do not sacrifice usability for animation or visual effects.
+
+---
+
+## 12. RESPONSIVE DESIGN
+
+Design mobile-first.
+
+Test:
+
+- 360px mobile.
+- 390px mobile.
+- 430px mobile.
+- Tablet.
+- Laptop.
+- Desktop.
+- Large desktop.
+
+Mobile requirements:
+
+- Functional mobile navigation.
+- Easy-to-use shopping cart.
+- Touch-friendly product selectors.
+- Optimized product gallery.
+- Responsive checkout forms.
+- Properly sized buttons.
+- No horizontal overflow.
+
+The admin dashboard must also be usable on tablets and mobile devices.
+
+---
+
+## 13. CLOUDFLARE DEPLOYMENT
+
+Prepare the project for GitHub integration and Cloudflare Pages deployment.
+
+Required configuration:
+
+- wrangler.toml or supported Wrangler configuration.
+- Cloudflare Pages Functions.
+- D1 bindings.
+- R2 bindings.
+- Environment variables.
+- Environment secrets.
+- Database migration files.
+
+Use these logical bindings:
+
+DB = D1 database.
+
+PRODUCT_IMAGES = R2 bucket.
+
+Create separate environments for:
+
+1. Local development.
+2. Preview.
+3. Production.
+
+Do not use production database credentials during local development.
+
+Create deployment documentation.
+
+Include commands for:
+
+- Installing dependencies.
+- Local development.
+- Local D1 migrations.
+- Creating D1 database.
+- Applying migrations.
+- Creating R2 bucket.
+- Connecting bindings.
+- Deploying to Cloudflare Pages.
+- Production database migration.
+
+Use GitHub as the source repository.
+
+Ensure Cloudflare Pages Functions are included in the deployment output.
+
+Do not assume that deploying the frontend alone will deploy the backend.
+
+---
+
+## 14. INITIAL ADMIN SETUP
+
+Create a secure initial administrator setup process.
+
+Do not hardcode default admin credentials.
+
+Provide a secure one-time bootstrap command or setup process.
+
+Requirements:
+
+- Create the first administrator.
+- Hash the password before storing.
+- Prevent repeated unauthorized bootstrap.
+- Allow administrator password changes.
+- Allow account deactivation.
+
+Do not insert demo administrator credentials into production.
+
+---
+
+## 15. DEMO DATA
+
+Provide optional development seed data.
+
+Example categories:
+
+- Headwear.
+- Apparel.
+- Outerwear.
+- Accessories.
+- Patches.
+
+Example products:
+
+- WARRATHMC Classic Cap.
+- WARRATHMC Premium T-Shirt.
+- WARRATHMC Club Polo.
+- WARRATHMC Brotherhood Hoodie.
+- WARRATHMC Embroidered Patch.
+- WARRATHMC Limited Edition Collectible.
+
+IMPORTANT:
+
+These are example product names only.
+
+Do not represent invented merchandise as officially approved products.
+
+Mark all development seed data clearly.
+
+All prices, product descriptions, images and stock quantities must be editable.
+
+Production must not automatically contain fake transactions, customers or revenue.
+
+---
+
+## 16. TESTING AND QUALITY ASSURANCE
+
+Implement automated tests.
+
+### Frontend tests
+
+- Product listing.
+- Product filtering.
+- Product detail.
+- Cart operations.
+- Checkout validation.
+- Order tracking.
+
+### Backend tests
+
+- Product API.
+- Admin authentication.
+- Role permissions.
+- Order creation.
+- Stock reservation.
+- Stock deduction.
+- Discount validation.
+- CHIP purchase creation.
+- Webhook verification.
+- Duplicate webhook protection.
+
+### E-commerce tests
+
+Verify:
+
+- Customers cannot purchase out-of-stock products.
+- Customers cannot manipulate product prices.
+- Invalid coupon codes are rejected.
+- Payment failures do not create paid orders.
+- Duplicate callbacks do not duplicate stock deductions.
+- Successful payments update orders correctly.
+- Order snapshots remain intact.
+
+### Security tests
+
+Test:
+
+- Unauthorized admin access.
+- SQL injection attempts.
+- Invalid sessions.
+- CSRF protection.
+- Rate limiting.
+- Unauthorized image uploads.
+- Invalid webhook signatures.
+
+Fix all critical and high-priority issues before declaring the application complete.
+
+---
+
+## 17. PROJECT STRUCTURE
+
+Use a maintainable structure similar to:
+
+src/
+  components/
+  layouts/
+  pages/
+  features/
+    products/
+    cart/
+    checkout/
+    orders/
+    admin/
+  hooks/
+  services/
+  lib/
+  types/
+  styles/
+
+functions/
+  api/
+    products/
+    categories/
+    cart/
+    checkout/
+    payments/
+    webhooks/
+    admin/
+
+  lib/
+    auth/
+    database/
+    payments/
+    storage/
+    validation/
+    security/
+
+migrations/
+  0001_initial_schema.sql
+  0002_product_variants.sql
+  0003_orders_payments.sql
+
+scripts/
+  seed/
+  setup/
+
+public/
+  assets/
+
+tests/
+
+wrangler.toml
+
+README.md
+
+.env.example
+
+Organize code into reusable modules.
+
+Do not put the entire application into a single component or API file.
+
+---
+
+## 18. IMPLEMENTATION WORKFLOW
+
+Work in structured phases.
+
+PHASE 1:
+Project setup, architecture and design system.
+
+PHASE 2:
+Database schema, migrations and Cloudflare bindings.
+
+PHASE 3:
+Public storefront and product catalogue.
+
+PHASE 4:
+Shopping cart and checkout.
+
+PHASE 5:
+CHIP Sandbox payment integration.
+
+PHASE 6:
+Admin authentication and dashboard.
+
+PHASE 7:
+Product, category and inventory management.
+
+PHASE 8:
+Order management and fulfilment.
+
+PHASE 9:
+Security, SEO and performance optimization.
+
+PHASE 10:
+Testing and deployment documentation.
+
+Do not skip phases.
+
+Do not stop after creating static mockups.
+
+Do not claim an integration works without testing it.
+
+If an external credential or Cloudflare resource is unavailable, implement the integration completely and clearly identify the configuration required from the administrator.
+
+---
+
+## 19. IMPORTANT DEVELOPMENT RULES
+
+You must act as a senior full-stack engineer, e-commerce architect and premium digital product designer.
+
+Prioritize:
+
+1. Correct business logic.
+2. Secure payment handling.
+3. Accurate inventory management.
+4. Reliable order processing.
+5. Excellent user experience.
+6. Maintainable code.
+7. Deployment reliability.
+
+Do not unnecessarily overcomplicate the architecture.
+
+Do not introduce dependencies without a clear purpose.
+
+Do not use fake API responses in production.
+
+Do not leave TODO placeholders for essential functionality.
+
+Do not create non-functional interface elements.
+
+Do not invent official club information.
+
+Do not invent official contact information.
+
+Use editable content wherever business information has not been confirmed.
+
+The finished system must be deployable, testable and ready for the merchant to configure with actual products, prices and CHIP credentials.
+
+---
+
+## 20. FINAL DELIVERABLES
+
+At completion, provide:
+
+1. Complete frontend source code.
+2. Complete Cloudflare Pages Functions backend.
+3. Complete D1 SQL schema.
+4. All database migrations.
+5. R2 image upload implementation.
+6. Complete CHIP Sandbox integration.
+7. Functional admin dashboard.
+8. Secure authentication system.
+9. Product and inventory management.
+10. Complete order management.
+11. Payment webhook implementation.
+12. Automated tests.
+13. Wrangler configuration.
+14. Environment variable documentation.
+15. Deployment guide.
+16. Admin setup guide.
+17. CHIP Sandbox testing guide.
+18. Production launch checklist.
+
+Final acceptance criteria:
+
+- Public website works.
+- Products load from D1.
+- Product images load from R2.
+- Cart works.
+- Checkout works.
+- CHIP Sandbox checkout works.
+- Payment verification works.
+- Webhook handling works.
+- Orders appear in the admin dashboard.
+- Administrators can manage orders.
+- Administrators can manage products.
+- Administrators can manage stock.
+- Administrators can manage website content.
+- Security checks pass.
+- Cloudflare deployment succeeds.
+
+Build the complete WARRATHMC Official Merchandise Store.
+
+The result must look and function like a premium motorcycle lifestyle merchandise brand, not a generic AI-generated e-commerce template.
