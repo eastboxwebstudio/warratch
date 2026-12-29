@@ -4,6 +4,11 @@ export async function onRequestGet({ request, env }: PagesContext): Promise<Resp
   const url = new URL(request.url);
   const category = (url.searchParams.get('category') || '').trim();
   const search = (url.searchParams.get('search') || '').trim();
+  const availability = (url.searchParams.get('availability') || '').trim();
+  const minPriceParam = url.searchParams.get('minPrice');
+  const maxPriceParam = url.searchParams.get('maxPrice');
+  const minPrice = minPriceParam !== null && minPriceParam !== '' ? Number(minPriceParam) : null;
+  const maxPrice = maxPriceParam !== null && maxPriceParam !== '' ? Number(maxPriceParam) : null;
   const sort = url.searchParams.get('sort') || 'featured';
   const page = Math.max(1, Number(url.searchParams.get('page') || 1));
   const limit = Math.min(48, Math.max(1, Number(url.searchParams.get('limit') || 12)));
@@ -21,9 +26,22 @@ export async function onRequestGet({ request, env }: PagesContext): Promise<Resp
     clauses.push('c.slug = ?');
     params.push(category);
   }
+  if (minPrice !== null && Number.isFinite(minPrice)) {
+    clauses.push('COALESCE(p.sale_price, p.base_price) >= ?');
+    params.push(Math.round(minPrice * 100));
+  }
+  if (maxPrice !== null && Number.isFinite(maxPrice)) {
+    clauses.push('COALESCE(p.sale_price, p.base_price) <= ?');
+    params.push(Math.round(maxPrice * 100));
+  }
+  if (availability === 'in_stock') {
+    clauses.push(
+      '(SELECT COALESCE(SUM(stock_quantity - reserved_quantity), 0) FROM product_variants WHERE product_id = p.id AND is_active = 1) > 0'
+    );
+  }
 
   let orderBy = 'p.is_featured DESC, p.created_at DESC';
-  if (sort === 'latest') orderBy = 'p.created_at DESC';
+  if (sort === 'latest') orderBy = 'p.created_at DESC, p.id DESC';
   else if (sort === 'price_asc') orderBy = 'COALESCE(p.sale_price, p.base_price) ASC';
   else if (sort === 'price_desc') orderBy = 'COALESCE(p.sale_price, p.base_price) DESC';
   else if (sort === 'best_selling') orderBy = 'p.is_best_seller DESC, p.created_at DESC';

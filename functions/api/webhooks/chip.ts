@@ -1,89 +1,59 @@
 import type { PagesContext } from '../../types';
-
-async function verifyHmacSha256(rawBody: string, signature: string, secret: string): Promise<boolean> {
-  const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  const sigBuf = await crypto.subtle.sign('HMAC', key, enc.encode(rawBody));
-  const hex = Array.from(new Uint8Array(sigBuf))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-  const clean = signature.trim().replace(/^sha256=/i, '').toLowerCase();
-  if (hex.length !== clean.length) return false;
-  let diff = 0;
-  for (let i = 0; i < hex.length; i++) {
-    diff |= hex.charCodeAt(i) ^ clean.charCodeAt(i);
-  }
-  return diff === 0;
-}
+import { getChipConfig, verifyHmacSha256 } from '../../_lib/chip';
+import { processChipPaymentEvent } from '../../_lib/commerce';
 
 export async function onRequestPost({ request, env }: PagesContext): Promise<Response> {
   const rawBody = await request.text();
   const signature = request.headers.get('x-signature') || request.headers.get('x-chip-signature') || '';
-  const secret = (env.CHIP_WEBHOOK_SECRET || '').trim();
+  const chip = getChipConfig(env);
 
-  if (!secret || !(await verifyHmacSha256(rawBody, signature, secret))) {
+  if (!chip.webhookSecret || !(await verifyHmacSha256(rawBody, signature, chip.webhookSecret))) {
     return Response.json({ error: 'Invalid webhook signature.' }, { status: 401 });
   }
 
-  const payload = JSON.parse(rawBody) as {
+  let payload: {
     id?: string;
     event_id?: string;
     event_type?: string;
     status?: string;
     purchase?: { total?: number; currency?: string };
+    amount?: number;
+    currency?: string;
   };
+  try {
+    payload = JSON.parse(rawBody) as typeof payload;
+  } catch {
+    return Response.json({ error: 'Invalid JSON payload.' }, { status: 400 });
+  }
 
   const purchaseId = String(payload.id || '').trim();
   if (!purchaseId) {
     return Response.json({ error: 'Missing purchase ID.' }, { status: 400 });
   }
 
-  const eventId = String(payload.event_id || `${purchaseId}:${payload.event_type || ''}:${payload.status || ''}`);
-  const dup = await env.DB.prepare('SELECT id FROM payment_events WHERE provider_event_id = ?').bind(eventId).first();
-  if (dup) {
-    return Response.json({ ok: true, duplicate: true });
+  const eventType = String(payload.event_type || `purchase.${payload.status || 'update'}`);
+  const eventId = String(payload.event_id || `${purchaseId}:${eventType}:${payload.status || ''}`);
+  const amountSen = Number(payload.purchase?.total ?? payload.amount ?? 0);
+  const currency = String(payload.purchase?.currency ?? payload.currency ?? 'MYR');
+
+  const result = await processChipPaymentEvent(env.DB, {
+    eventId,
+    purchaseId,
+    eventType,
+    status: String(payload.status || eventType),
+    amountSen,
+    currency,
+    rawBody,
+  });
+
+  if (!result.handled && !result.duplicate) {
+    return Response.json({ error: result.reason }, { status: 422 });
   }
 
-  const payment = await env.DB.prepare(
-    `SELECT p.id, p.order_id, p.amount, p.currency, p.payment_status, o.order_status
-     FROM payments p
-     INNER JOIN orders o ON o.id = p.order_id
-     WHERE p.provider_purchase_id = ?`
-  )
-    .bind(purchaseId)
-    .first<{ id: number; order_id: number; amount: number; currency: string; payment_status: string; order_status: string }>();
-
-  if (!payment) {
-    return Response.json({ error: 'Order payment not found.' }, { status: 422 });
-  }
-
-  const amountSen = Number(payload.purchase?.total ?? 0);
-  const currency = String(payload.purchase?.currency ?? 'MYR');
-  if (amountSen !== payment.amount || currency.toUpperCase() !== payment.currency.toUpperCase()) {
-    return Response.json({ error: 'Amount or currency mismatch.' }, { status: 422 });
-  }
-
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(rawBody));
-  const payloadHash = Array.from(new Uint8Array(digest))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-
-  await env.DB.prepare(
-    `INSERT INTO payment_events (provider, provider_event_id, provider_purchase_id, event_type, payload_hash, processing_status)
-     VALUES ('chip', ?, ?, ?, ?, 'processed')`
-  )
-    .bind(eventId, purchaseId, String(payload.event_type || payload.status || 'update'), payloadHash)
-    .run();
-
-  const status = String(payload.status || '').toLowerCase();
-  if ((status === 'paid' || status === 'settled') && payment.payment_status !== 'paid') {
-    await env.DB.prepare("UPDATE payments SET payment_status = 'paid', paid_at = datetime('now'), updated_at = datetime('now') WHERE id = ?")
-      .bind(payment.id)
-      .run();
-    await env.DB.prepare("UPDATE orders SET payment_status = 'paid', order_status = 'paid', updated_at = datetime('now') WHERE id = ?")
-      .bind(payment.order_id)
-      .run();
-  }
-
-  return Response.json({ ok: true });
+  return Response.json({
+    ok: true,
+    duplicate: result.duplicate,
+    orderNumber: result.orderNumber,
+    paymentStatus: result.paymentStatus,
+  });
 }

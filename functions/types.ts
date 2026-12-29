@@ -1,12 +1,19 @@
+export interface D1Result<T = Record<string, unknown>> {
+  results: T[];
+  success?: boolean;
+  meta?: { changes: number; last_row_id: number };
+}
+
 export interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
-  all<T = Record<string, unknown>>(): Promise<{ results: T[] }>;
+  all<T = Record<string, unknown>>(): Promise<D1Result<T>>;
   first<T = Record<string, unknown>>(): Promise<T | null>;
   run(): Promise<{ success: boolean; meta: { changes: number; last_row_id: number } }>;
 }
 
 export interface D1Database {
   prepare(query: string): D1PreparedStatement;
+  batch<T = Record<string, unknown>>(statements: D1PreparedStatement[]): Promise<D1Result<T>[]>;
 }
 
 export interface R2ObjectBody {
@@ -23,6 +30,7 @@ export interface R2Bucket {
 export interface Env {
   DB: D1Database;
   PRODUCT_IMAGES: R2Bucket;
+  APP_URL?: string;
   CHIP_API_BASE_URL?: string;
   CHIP_API_KEY?: string;
   CHIP_BRAND_ID?: string;
@@ -34,5 +42,5 @@ export interface Env {
 export interface PagesContext<E = Env> {
   request: Request;
   env: E;
-  params: Record<string, string>;
+  params: Record<string, string | string[]>;
 }
