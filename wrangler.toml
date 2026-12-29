@@ -8,7 +8,7 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "warrathmc-dev-db"
-database_id = "REPLACE_WITH_DEV_D1_DATABASE_ID"
+database_id = "9ce40203-50e7-4bad-8b1b-d01d482c418b"
 migrations_dir = "migrations"
 
 [[r2_buckets]]
@@ -25,7 +25,7 @@ PUBLIC_R2_BASE_URL = ""
 [[env.preview.d1_databases]]
 binding = "DB"
 database_name = "warrathmc-preview-db"
-database_id = "REPLACE_WITH_PREVIEW_D1_DATABASE_ID"
+database_id = "e64bdaab-f97a-4e26-9a3e-c3141f88f2d6"
 migrations_dir = "migrations"
 
 [[env.preview.r2_buckets]]
@@ -42,7 +42,7 @@ PUBLIC_R2_BASE_URL = ""
 [[env.production.d1_databases]]
 binding = "DB"
 database_name = "warrathmc-prod-db"
-database_id = "REPLACE_WITH_PROD_D1_DATABASE_ID"
+database_id = "c4f2a6c4-ce64-4160-b46a-766da07a2f81"
 migrations_dir = "migrations"
 
 [[env.production.r2_buckets]]
