@@ -23,7 +23,11 @@ export interface R2ObjectBody {
 
 export interface R2Bucket {
   get(key: string): Promise<R2ObjectBody | null>;
-  put(key: string, value: ArrayBuffer | ReadableStream, options?: { httpMetadata?: { contentType?: string } }): Promise<void>;
+  put(
+    key: string,
+    value: ArrayBuffer | ReadableStream | Uint8Array,
+    options?: { httpMetadata?: { contentType?: string } }
+  ): Promise<void>;
   delete(key: string): Promise<void>;
 }
 
@@ -31,6 +35,7 @@ export interface Env {
   DB: D1Database;
   PRODUCT_IMAGES: R2Bucket;
   APP_URL?: string;
+  ADMIN_BOOTSTRAP_PASSCODE?: string;
   CHIP_API_BASE_URL?: string;
   CHIP_API_KEY?: string;
   CHIP_BRAND_ID?: string;
